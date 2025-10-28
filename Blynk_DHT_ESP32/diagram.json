@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "author": "Ho Quoc",
+  "editor": "wokwi",
+  "internet": true,
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4", 
+      "id": "esp", 
+      "top": 0, 
+      "left": 0 
+    },
+    {
+      "type": "wokwi-dht22", 
+      "id": "dht1", 
+      "top": 100, 
+      "left": 250
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "dht1:VCC", "red", [] ],
+    [ "esp:GND.2", "dht1:GND", "black", [] ],
+    [ "esp:15", "dht1:SDA", "green", [] ]
+  ]
+}
