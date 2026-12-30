@@ -143,7 +143,18 @@ void setup() {
   Serial.begin(115200);
   logMsg("INFO", "Booting ESP32 DHT22 Monitor (Watchdog + Hysteresis + Backoff Reconnect)");
 
+#if defined(ESP_IDF_VERSION_MAJOR) && ESP_IDF_VERSION_MAJOR >= 5
+  const esp_task_wdt_config_t wdtConfig = {
+      .timeout_ms = WATCHDOG_TIMEOUT_SECONDS * 1000U,
+      .idle_core_mask = 0,
+      .trigger_panic = true,
+  };
+  if (esp_task_wdt_init(&wdtConfig) == ESP_ERR_INVALID_STATE) {
+    esp_task_wdt_reconfigure(&wdtConfig);
+  }
+#else
   esp_task_wdt_init(WATCHDOG_TIMEOUT_SECONDS, true);
+#endif
   esp_task_wdt_add(nullptr);
 
   pinMode(DHT_PIN, INPUT_PULLUP);
